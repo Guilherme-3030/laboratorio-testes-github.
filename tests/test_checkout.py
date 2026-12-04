@@ -47,3 +47,9 @@ def test_cupom_invalido_levanta_value_error():
 ])
 def test_cenarios_limite_e_combinados(valor, cupom, vip, esperado):
     assert calcular_valor_final(valor, cupom, vip) == esperado
+
+
+
+def test_cupom_black_friday():
+    # R$ 100,00 - 30% + R$ 20,00 de frete = R$ 90,00.
+    assert calcular_valor_final(100.0, cupom="BLACK30") == 90.00
